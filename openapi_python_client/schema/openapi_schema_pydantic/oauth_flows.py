@@ -1,6 +1,6 @@
 from typing import Optional
 
-from pydantic import BaseModel, Extra
+from pydantic import ConfigDict, BaseModel
 
 from .oauth_flow import OAuthFlow
 
@@ -19,5 +19,4 @@ class OAuthFlows(BaseModel):
     clientCredentials: Optional[OAuthFlow] = None
     authorizationCode: Optional[OAuthFlow] = None
 
-    class Config:  # pylint: disable=missing-class-docstring
-        extra = Extra.allow
+    model_config = ConfigDict(extra="allow")
