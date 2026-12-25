@@ -1,6 +1,6 @@
 from typing import TYPE_CHECKING, Dict, Optional, Union
 
-from pydantic import BaseModel, Extra
+from pydantic import ConfigDict, BaseModel
 
 from .reference import Reference
 
@@ -24,9 +24,9 @@ class Encoding(BaseModel):
     explode: bool = False
     allowReserved: bool = False
 
-    class Config:  # pylint: disable=missing-class-docstring
-        extra = Extra.allow
-        schema_extra = {
+    model_config = ConfigDict(
+        extra="allow",
+        json_schema_extra={
             "examples": [
                 {
                     "contentType": "image/png, image/jpeg",
@@ -38,4 +38,5 @@ class Encoding(BaseModel):
                     },
                 }
             ]
-        }
+        },
+    )

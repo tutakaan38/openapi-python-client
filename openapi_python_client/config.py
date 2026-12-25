@@ -16,6 +16,12 @@ class ClassOverride(BaseModel):
     class_name: Optional[str] = None
     module_name: Optional[str] = None
 
+    def __eq__(self, other: object) -> bool:
+        # Pydantic v1 allowed comparing a model directly to a dict of its fields; keep that behavior.
+        if isinstance(other, dict):
+            return self.model_dump() == other
+        return super().__eq__(other)
+
 
 class Config(BaseModel):
     """Contains any configurable values passed by the user.
@@ -24,9 +30,9 @@ class Config(BaseModel):
     """
 
     class_overrides: Dict[str, ClassOverride] = {}
-    project_name_override: Optional[str]
-    package_name_override: Optional[str]
-    package_version_override: Optional[str]
+    project_name_override: Optional[str] = None
+    package_name_override: Optional[str] = None
+    package_version_override: Optional[str] = None
     use_path_prefixes_for_title_model_names: bool = True
     post_hooks: List[str] = [
         "autoflake -i -r --remove-all-unused-imports --remove-unused-variables --ignore-init-module-imports .",
